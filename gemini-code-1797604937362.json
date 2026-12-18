@@ -1,0 +1,43 @@
+{
+  "titre": "Orientation réglementaire — Recherche clinique",
+  "questions": [
+    {
+      "id": "q1_objet",
+      "texte": "Quel est l'objet principal de votre projet ?",
+      "type": "single_choice",
+      "options": [
+        { "value": "riph", "label": "Recherche impliquant la personne humaine (RIPH)", "next": "q2_produit" },
+        { "value": "rniph", "label": "Recherche sur données / hors RIPH", "next": "q4_donnees" },
+        { "value": "qualite", "label": "Évaluation de pratiques / audit interne", "next": "end_qualite" }
+      ]
+    },
+    {
+      "id": "q2_produit",
+      "texte": "Le projet porte-t-il sur un médicament, DM, DMDIV ou produit de santé ?",
+      "type": "single_choice",
+      "options": [
+        { "value": "oui", "label": "Oui", "next": "q4_donnees", "tag": "riph_1_ou_reglement_ue" },
+        { "value": "non", "label": "Non", "next": "q3_invasif" }
+      ]
+    },
+    {
+      "id": "q3_invasif",
+      "texte": "Les actes ou examens sortent-ils des soins courants avec risques/contraintes notables ?",
+      "type": "single_choice",
+      "options": [
+        { "value": "oui", "label": "Oui", "next": "q4_donnees", "tag": "riph_2" },
+        { "value": "non", "label": "Non (risques et contraintes minimes)", "next": "q4_donnees", "tag": "riph_3" }
+      ]
+    },
+    {
+      "id": "q4_donnees",
+      "texte": "Le projet implique-t-il un traitement de données de santé ?",
+      "type": "single_choice",
+      "options": [
+        { "value": "mr", "label": "Oui, compatible avec une méthodologie de référence", "next": "end_synthese", "tag": "rgpd_mr" },
+        { "value": "autorisation", "label": "Oui, hors MR (autorisation spécifique)", "next": "end_synthese", "tag": "rgpd_autorisation" },
+        { "value": "non", "label": "Non / anonymisé", "next": "end_synthese", "tag": "rgpd_verifier" }
+      ]
+    }
+  ]
+}
